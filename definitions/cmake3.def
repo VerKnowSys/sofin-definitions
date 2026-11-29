@@ -1,0 +1,19 @@
+DEF_FULL_NAME="Cmake build system - fully featured build."
+DEF_STANDALONE=YES
+DEF_NAME="cmake"
+DEF_SUFFIX="3"
+DEF_VERSION="3.31.12"
+DEF_SHA="76ee18cfb1964d45a5cb684d6b80aaae8f1efb36"
+DEF_ORIGIN="https://cmake.org/files/v${DEF_VERSION%.*}/${DEF_NAME}-${DEF_VERSION}.tar.gz"
+DEF_SOURCE_PATH="${MAIN_SOURCE_REPOSITORY}${DEF_NAME}-${DEF_VERSION}.tar.gz"
+DEF_CONFIGURE_ARGS="--no-qt-gui --parallel=${CPUS}"
+DEF_REQUIREMENTS="libarchive expat rhash"
+DEF_EXPORTS="${DEF_NAME} c${DEF_NAME} cpack ctest"
+DEF_USELESS="include lib/*.{a,la}"
+DEF_USE_SAFE_STACK=YES
+
+case "${SYSTEM_NAME}-${SYSTEM_VERSION}" in
+    FreeBSD-11*)
+        unset DEF_USE_LTO
+        ;;
+esac
